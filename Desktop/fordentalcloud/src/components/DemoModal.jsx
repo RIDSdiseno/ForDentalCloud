@@ -238,7 +238,7 @@ export default function DemoModal({ open, onClose }) {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <label className="block">
-                  <span className="mb-1 block text-xs font-medium text-slate-300">Correo</span>
+                  <span className="mb-1 block text-xs font-medium text-slate-300">Correo <span className="text-red-400">*</span></span>
                   <input
                     type="email"
                     required
