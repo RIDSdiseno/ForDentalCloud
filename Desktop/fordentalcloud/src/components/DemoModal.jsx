@@ -11,6 +11,11 @@ const MESES = [
 const DIAS = ['Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá', 'Do']
 // Se puede agendar desde mañana y hasta 60 días adelante, solo de lunes a viernes.
 const DIAS_MAXIMOS = 60
+// Horario de reuniones: 9:00 a 18:00, bloques de 30 minutos (el último parte 17:30).
+const HORAS = Array.from({ length: 18 }, (_, i) => {
+  const min = 9 * 60 + i * 30
+  return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`
+})
 
 function toKey(date) {
   const y = date.getFullYear()
@@ -122,6 +127,8 @@ export default function DemoModal({ open, onClose }) {
   const [acepta, setAcepta] = useState(false)
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [faltaFecha, setFaltaFecha] = useState(false)
+  const [hora, setHora] = useState('')
+  const [faltaHora, setFaltaHora] = useState(false)
 
   useEffect(() => {
     if (!open) return
@@ -149,13 +156,18 @@ export default function DemoModal({ open, onClose }) {
       setFaltaFecha(true)
       return
     }
+    if (!/^\+?[0-9\s()-]{8,20}$/.test(telefono.trim())) return
+    if (!hora) {
+      setFaltaHora(true)
+      return
+    }
 
     setStatus('sending')
     try {
       const response = await fetch(`${API_URL}/api/demo-requests`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, phone: telefono.trim(), preferredDate: fecha }),
+        body: JSON.stringify({ email, phone: telefono.trim(), preferredDate: fecha, preferredTime: hora }),
       })
       if (!response.ok) throw new Error('request failed')
 
@@ -204,7 +216,7 @@ export default function DemoModal({ open, onClose }) {
               </span>
               <div>
                 <h3 id="demo-modal-titulo" className="text-lg font-semibold text-white">Agenda tu demo</h3>
-                <p className="text-sm text-slate-400">Elige el día y te contactamos para confirmar la hora.</p>
+                <p className="text-sm text-slate-400">Elige día y hora, de lunes a viernes entre 9:00 y 18:00.</p>
               </div>
             </div>
 
@@ -212,8 +224,8 @@ export default function DemoModal({ open, onClose }) {
               <div className="py-6 text-center">
                 <p className="text-base font-semibold text-cyan-300">¡Listo! Recibimos tu solicitud.</p>
                 <p className="mt-2 text-sm text-slate-300">
-                  Te contactaremos para confirmar la hora de la reunión
-                  {fecha ? ` del ${formatLargo(fecha)}` : ''}.
+                  Te contactaremos para confirmar la reunión
+                  {fecha ? ` del ${formatLargo(fecha)}` : ''}{hora ? ` a las ${hora} hrs` : ''}.
                 </p>
                 <button
                   type="button"
@@ -237,7 +249,7 @@ export default function DemoModal({ open, onClose }) {
                   />
                 </label>
                 <label className="block">
-                  <span className="mb-1 block text-xs font-medium text-slate-300">Teléfono</span>
+                  <span className="mb-1 block text-xs font-medium text-slate-300">Teléfono <span className="text-red-400">*</span></span>
                   <input
                     type="tel"
                     required
@@ -255,9 +267,36 @@ export default function DemoModal({ open, onClose }) {
                   <p className={`mt-1.5 text-xs ${faltaFecha ? 'text-red-400' : 'text-slate-400'}`}>
                     {fecha
                       ? <>Día elegido: <span className="font-medium text-cyan-300">{formatLargo(fecha)}</span></>
-                      : faltaFecha ? 'Elige un día en el calendario.' : 'Lunes a viernes.'}
+                      : faltaFecha ? 'Elige un día en el calendario.' : 'Lunes a viernes, de 9:00 a 18:00.'}
                   </p>
                 </div>
+                {fecha && (
+                  <div>
+                    <span className="mb-1 block text-xs font-medium text-slate-300">Hora de la reunión</span>
+                    <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+                      {HORAS.map((h) => (
+                        <button
+                          key={h}
+                          type="button"
+                          onClick={() => { setHora(h); setFaltaHora(false) }}
+                          aria-pressed={hora === h}
+                          className={`h-9 rounded-lg border text-sm transition-colors ${
+                            hora === h
+                              ? 'border-cyan-500 bg-cyan-500 font-semibold text-slate-950'
+                              : 'border-slate-700 bg-slate-800/60 text-slate-200 hover:bg-slate-700'
+                          }`}
+                        >
+                          {h}
+                        </button>
+                      ))}
+                    </div>
+                    <p className={`mt-1.5 text-xs ${faltaHora ? 'text-red-400' : 'text-slate-400'}`}>
+                      {hora
+                        ? <>Hora elegida: <span className="font-medium text-cyan-300">{hora} hrs</span> (hora de Chile)</>
+                        : faltaHora ? 'Elige una hora.' : 'Horario de Chile.'}
+                    </p>
+                  </div>
+                )}
                 <label className="flex items-start gap-2.5 text-xs leading-relaxed text-slate-400">
                   <input
                     type="checkbox"
