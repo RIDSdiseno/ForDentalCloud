@@ -1,0 +1,2 @@
+# Demo interactiva (public/demo): sus rutas internas cargan su propio index.
+/demo/*  /demo/index.html  200

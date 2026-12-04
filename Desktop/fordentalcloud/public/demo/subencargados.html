@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Subencargados de tratamiento · fordentcloud</title>
+    <meta name="description" content="Términos de uso y aviso legal de ForDentCloud, el sistema de gestión clínica dental de fordentcloud (Asesorías RIDS Limitada)." />
+    <style>
+      :root {
+        --bg: #f8fafc; --card: #ffffff; --ring: #e2e8f0; --fg: #0f172a;
+        --muted: #475569; --faint: #94a3b8; --brand: #0089c7;
+        --banner-bg: #fffbeb; --banner-fg: #92400e; --border: #e2e8f0;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #020617; --card: #0f172a; --ring: #1e293b; --fg: #f1f5f9;
+          --muted: #cbd5e1; --faint: #64748b; --brand: #3ccbfa;
+          --banner-bg: rgba(245,158,11,0.10); --banner-fg: #fcd34d; --border: #1e293b;
+        }
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; background: var(--bg); color: var(--fg);
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.6; padding: 40px 16px;
+      }
+      .card {
+        max-width: 680px; margin: 0 auto; background: var(--card);
+        border: 1px solid var(--ring); border-radius: 16px; padding: 32px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+      }
+      @media (min-width: 640px) { .card { padding: 40px; } }
+      .banner {
+        background: var(--banner-bg); color: var(--banner-fg);
+        border-radius: 8px; padding: 12px 16px; font-size: 14px; margin-bottom: 24px;
+      }
+      h1 { font-size: 24px; font-weight: 600; margin: 0; }
+      .version { font-size: 12px; color: var(--faint); margin: 4px 0 0; }
+      h2 { font-size: 16px; font-weight: 600; margin: 32px 0 0; }
+      p, li { font-size: 14px; color: var(--muted); }
+      p { margin: 12px 0 0; }
+      ul { margin: 12px 0 0; padding-left: 20px; }
+      li { margin-bottom: 6px; }
+      strong { color: var(--fg); }
+      a { color: var(--brand); font-weight: 500; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      footer {
+        margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--border);
+        display: flex; flex-wrap: wrap; gap: 8px 24px;
+      }
+    
+      .tabla { overflow-x: auto; margin-top: 16px; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { text-align: left; vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--border); color: var(--muted); }
+      th { color: var(--fg); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .02em; }
+      td strong { color: var(--fg); }
+    </style>
+  </head>
+  <body>
+    <article class="card">
+      <h1>Subencargados de tratamiento</h1>
+      <p class="version">Versión v1 · vigente desde el 17 de noviembre de 2026</p>
+
+      <p>
+        Estos son los proveedores que participan en el servicio <strong>fordentcloud</strong> y que pueden tratar
+        datos de las clínicas por cuenta de RIDS, según el
+        <a href="/acuerdo-tratamiento-datos.html">Acuerdo de Tratamiento de Datos</a>. Cualquier cambio en esta
+        lista se avisa por correo a las clínicas con al menos 30 días de anticipación.
+      </p>
+
+      <div class="tabla">
+        <table>
+          <thead>
+            <tr><th>Proveedor</th><th>Para qué se usa</th><th>Qué datos</th><th>Dónde</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Railway Corp.</strong></td>
+              <td>Servidores y bases de datos de los tres sistemas.</td>
+              <td>Todos los datos del sistema.</td>
+              <td>Estados Unidos</td>
+            </tr>
+            <tr>
+              <td><strong>Netlify, Inc.</strong></td>
+              <td>Publicación de las páginas del sistema.</td>
+              <td>Registros técnicos de acceso (no guarda fichas ni datos de pacientes).</td>
+              <td>Estados Unidos</td>
+            </tr>
+            <tr>
+              <td><strong>Cloudinary Ltd.</strong></td>
+              <td>Almacenamiento de imágenes y archivos.</td>
+              <td>Fotografías clínicas y faciales, documentos, firmas, logos.</td>
+              <td>Estados Unidos</td>
+            </tr>
+            <tr>
+              <td><strong>Microsoft Corporation</strong> (Microsoft 365)</td>
+              <td>Envío de correos del sistema.</td>
+              <td>Nombre y correo del destinatario y el contenido del correo (citas, consentimientos, cartolas, códigos de acceso).</td>
+              <td>Estados Unidos / Unión Europea</td>
+            </tr>
+            <tr>
+              <td><strong>Anthropic, PBC</strong></td>
+              <td>Asistente con inteligencia artificial.</td>
+              <td>Lo que el usuario escribe o dicta al asistente y un resumen reducido de cada consulta, sin contenido clínico.</td>
+              <td>Estados Unidos</td>
+            </tr>
+            <tr>
+              <td><strong>OpenAI, L.L.C.</strong></td>
+              <td>Transcripción de voz, resumen de anamnesis y generación de imágenes (simulaciones estéticas y marketing).</td>
+              <td>El audio dictado, los datos de la anamnesis que se resumen y las imágenes que la clínica envía para simular.</td>
+              <td>Estados Unidos</td>
+            </tr>
+            <tr>
+              <td><strong>Stripe, Inc.</strong></td>
+              <td>Cobro en línea de la suscripción de la clínica, solo en ForDentOS y si la clínica paga por ese medio.</td>
+              <td>Datos de facturación de la clínica. Los datos de la tarjeta los maneja Stripe; fordentcloud no los guarda.</td>
+              <td>Estados Unidos</td>
+            </tr>
+            <tr>
+              <td><strong>BaseAPI</strong></td>
+              <td>Consulta de documentos tributarios del SII, solo en ForDentOS y si la clínica la activa.</td>
+              <td>RUT y clave tributaria de la clínica y sus documentos tributarios.</td>
+              <td>Chile</td>
+            </tr>
+            <tr>
+              <td><strong>Dimage</strong> (visor de radiografías RIDS RX)</td>
+              <td>Almacenamiento y visualización de radiografías.</td>
+              <td>Radiografías y datos de identificación del paciente.</td>
+              <td>Chile</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p>
+        Ningún subencargado puede usar los datos para fines propios. RIDS les exige obligaciones de confidencialidad
+        y seguridad equivalentes a las del Acuerdo de Tratamiento de Datos.
+      </p>
+
+      <footer>
+        <a href="/login">← Volver al inicio de sesión</a>
+        <a href="/terminos.html">Términos de uso</a>
+        <a href="/acuerdo-tratamiento-datos.html">Acuerdo de Tratamiento de Datos</a>
+        <a href="/privacidad">Política de Privacidad</a>
+      </footer>
+    </article>
+  </body>
+</html>

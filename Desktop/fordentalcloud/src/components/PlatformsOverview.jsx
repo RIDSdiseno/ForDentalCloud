@@ -1,6 +1,9 @@
+import { useCallback, useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Building2, Stethoscope, ShieldCheck } from 'lucide-react'
 import Reveal from './Reveal.jsx'
+import DemoEnVivo from './DemoEnVivo.jsx'
+import { APP_URL } from '../lib/appUrl.js'
 
 const PLATFORMS = [
   {
@@ -16,7 +19,7 @@ const PLATFORMS = [
       'Resumen por sede y reportes',
       'Permisos para cada persona del equipo',
     ],
-    to: 'https://dentalcloudia.netlify.app/login',
+    demo: '/',
     accent: 'from-slate-900 to-slate-700',
     chip: 'bg-slate-900 text-white',
   },
@@ -33,13 +36,19 @@ const PLATFORMS = [
       'Presupuestos y planes de tratamiento',
       'Cartola de pagos, abonos y saldos',
     ],
-    to: 'https://dentalcloudia.netlify.app/login',
+    demo: '/agenda',
     accent: 'from-cyan-600 to-cyan-500',
     chip: 'bg-cyan-600 text-white',
   },
 ]
 
 export default function PlatformsOverview() {
+  // 04-12-2026: la tarjeta abre la demo interactiva (el sistema con datos
+  // inventados) en vez de mandar al inicio de sesión; quien ya tiene cuenta
+  // tiene su enlace.
+  const [demo, setDemo] = useState(null)
+  const cerrar = useCallback(() => setDemo(null), [])
+
   return (
     <section id="plataformas" className="bg-white py-20">
       <div className="mx-auto max-w-7xl px-6">
@@ -94,20 +103,30 @@ export default function PlatformsOverview() {
                   ))}
                 </ul>
 
-                <a
-                  href={platform.to}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:gap-3"
-                >
-                  Entrar a ForDentCloud
-                  <ArrowRight className="h-4 w-4 transition" />
-                </a>
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                  <button
+                    type="button"
+                    onClick={() => setDemo(platform)}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-slate-900 transition-all hover:gap-3"
+                  >
+                    Probar la demo
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <a
+                    href={APP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-slate-500 hover:text-slate-900"
+                  >
+                    ¿Ya tienes cuenta? Entrar
+                  </a>
+                </div>
               </motion.div>
             </Reveal>
           ))}
         </div>
       </div>
+      <DemoEnVivo abierta={Boolean(demo)} titulo={demo?.title} ir={demo?.demo} onClose={cerrar} />
     </section>
   )
 }
