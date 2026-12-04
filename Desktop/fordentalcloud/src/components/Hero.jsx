@@ -62,7 +62,7 @@ export default function Hero() {
               whileTap={{ scale: 0.97 }}
               className="inline-flex items-center rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-400"
             >
-              Ver las plataformas
+              Ver cómo funciona
             </motion.a>
           </motion.div>
         </motion.div>

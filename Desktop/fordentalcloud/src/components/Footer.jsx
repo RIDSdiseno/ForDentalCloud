@@ -6,9 +6,9 @@ const COLUMNS = [
   {
     title: 'Producto',
     links: [
-      { label: 'ForDentOS (administración)', href: '#administrativo' },
-      { label: 'DentalGOP (operación)', href: '#operacional' },
-      { label: 'Plataformas', href: '#plataformas' },
+      { label: 'Administración', href: '#administrativo' },
+      { label: 'Atención clínica', href: '#operacional' },
+      { label: 'Ficha clínica', href: '#fichas-clinicas' },
     ],
   },
   {

@@ -30,8 +30,8 @@ export default function CTASection() {
           Lleva la administración y la atención de tu clínica a un solo lugar
         </h2>
         <p className="mt-4 text-lg text-slate-300">
-          Agenda una demo y te mostramos cómo ForDentOS y DentalGOP trabajan juntos para tu
-          equipo administrativo y tus profesionales.
+          Agenda una demo y te mostramos cómo ForDentCloud ordena el trabajo de tu equipo
+          administrativo y de tus profesionales, cada uno con sus permisos.
         </p>
 
         <motion.button

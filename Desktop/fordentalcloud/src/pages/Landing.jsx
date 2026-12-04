@@ -7,10 +7,10 @@ import ProductShot from '../components/ProductShot.jsx'
 import CTASection from '../components/CTASection.jsx'
 import Footer from '../components/Footer.jsx'
 import CookieConsent from '../components/CookieConsent.jsx'
-// Captura real de Dental Demo (Caja operativa) con datos de ejemplo (10-11-2026).
-import bannerFinanzas from '../assets/brand/dd_caja.jpg'
-import ddCardBalance from '../assets/brand/dd_card_balance.png'
-import ddCardIngresos from '../assets/brand/dd_card_ingresos.png'
+// Captura real de ForDentCloud (Caja operativa) con una clínica ficticia (03-12-2026).
+import bannerFinanzas from '../assets/brand/dc_caja.jpg'
+import dcCardBalance from '../assets/brand/dc_card_balance.png'
+import dcCardEntradas from '../assets/brand/dc_card_entradas.png'
 // Captura real de ForDentCloud (Agenda diaria) + citas reales recortadas (10-11-2026).
 import bannerAgenda from '../assets/brand/dc_agenda_diaria.jpg'
 import dcCitaAtencion from '../assets/brand/dc_cita_atencion.png'
@@ -22,7 +22,7 @@ import dcFichaAvance from '../assets/brand/dc_ficha_avance.png'
 
 const ADMIN_ITEMS = [
   { icon: Wallet, title: 'Finanzas', text: 'Ingresos, gastos y liquidaciones de cada profesional en un solo panel.' },
-  { icon: TrendingUp, title: 'Operaciones', text: 'Ocupación, metas y desempeño por sede en tiempo real.' },
+  { icon: TrendingUp, title: 'Cobranza y cotizaciones', text: 'Cotiza, cobra y sigue los pagos pendientes de cada paciente.' },
   { icon: CalendarRange, title: 'Agenda general', text: 'Vista consolidada de la agenda de toda la clínica.' },
   { icon: Building2, title: 'Multi-sede', text: 'Administra varias sedes desde una sola cuenta.' },
 ]
@@ -35,7 +35,7 @@ const OPERATIONAL_ITEMS = [
 ]
 
 const CLINICAL_ITEMS = [
-  { icon: Stethoscope, title: 'Odontograma interactivo', text: 'Estado de cada pieza dental, tratada, con caries o ausente.' },
+  { icon: Stethoscope, title: 'Odontograma', text: 'Estado y diagnóstico de cada pieza, con su tratamiento sugerido.' },
   { icon: FileImage, title: 'Radiografías', text: 'Carga y consulta de imágenes clínicas por paciente.' },
   { icon: History, title: 'Historia clínica', text: 'Registro cronológico de controles y tratamientos.' },
   { icon: ClipboardList, title: 'Seguimiento de tratamientos', text: 'Avance de cada tratamiento activo, sin perder el hilo.' },
@@ -52,21 +52,21 @@ export default function Landing() {
         id="administrativo"
         index="01"
         badgeClass="bg-slate-900"
-        eyebrow="ForDentOS · Administración"
+        eyebrow="ForDentCloud · Administración"
         eyebrowClass="text-slate-500"
         iconClass="text-slate-500"
         title="El control de tu clínica hacia tu propio equipo"
-        description="Todo lo que el administrador y los dueños de la clínica necesitan para tomar decisiones: dinero, ocupación y agenda global."
+        description="Todo lo que el administrador y los dueños de la clínica necesitan para tomar decisiones: caja, cobranza, liquidaciones y reportes, en el mismo sistema que usan los profesionales."
         items={ADMIN_ITEMS}
         visual={
           <ProductShot
             src={bannerFinanzas}
-            alt="Caja operativa de Dental Demo: ingresos, gastos y balance del mes por categoría"
+            alt="Caja operativa de ForDentCloud: entradas, salidas y balance del mes"
             tint="from-slate-200 via-slate-100"
             panel="from-slate-100 to-white"
             callouts={[
-              { src: ddCardIngresos, alt: 'Ingresos del mes: $4.790.000', className: 'bottom-0 left-0 w-[40%] sm:w-[34%]' },
-              { src: ddCardBalance, alt: 'Balance del mes: $2.988.000', className: 'bottom-6 right-3 w-[40%] sm:bottom-10 sm:-right-4 sm:w-[34%]' },
+              { src: dcCardEntradas, alt: 'Entradas del mes: $4.790.000', className: 'bottom-0 left-0 w-[40%] sm:w-[34%]' },
+              { src: dcCardBalance, alt: 'Balance del mes: $2.988.000', className: 'bottom-6 right-3 w-[40%] sm:bottom-10 sm:-right-4 sm:w-[34%]' },
             ]}
           />
         }
@@ -76,7 +76,7 @@ export default function Landing() {
         id="operacional"
         index="02"
         badgeClass="bg-cyan-600"
-        eyebrow="DentalGOP · Operación"
+        eyebrow="ForDentCloud · Atención"
         eyebrowClass="text-cyan-600"
         iconClass="text-cyan-600"
         title="La atención diaria a tus pacientes, ordenada"
@@ -100,7 +100,7 @@ export default function Landing() {
         id="fichas-clinicas"
         index="03"
         badgeClass="bg-cyan-600"
-        eyebrow="DentalGOP · Ficha clínica"
+        eyebrow="ForDentCloud · Ficha clínica"
         eyebrowClass="text-cyan-600"
         iconClass="text-cyan-600"
         title="Toda la información clínica del paciente, en un solo lugar"

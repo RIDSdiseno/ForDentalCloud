@@ -1,35 +1,35 @@
 import { motion } from 'framer-motion'
-import { ArrowRight, Building2, Stethoscope, RefreshCw } from 'lucide-react'
+import { ArrowRight, Building2, Stethoscope, ShieldCheck } from 'lucide-react'
 import Reveal from './Reveal.jsx'
 
 const PLATFORMS = [
   {
     id: 'administrativo',
     icon: Building2,
-    tag: 'ForDentOS',
+    tag: 'Área administrativa',
     title: 'Gestión administrativa',
     description:
       'La vista de la clínica hacia su propio equipo: finanzas, operaciones y agenda general de todas las sedes.',
     features: [
-      'Ingresos, gastos y liquidaciones',
-      'Ocupación y rendimiento por sede',
-      'Agenda consolidada de todos los profesionales',
-      'Reportes para dueños y administradores',
+      'Caja, ingresos, gastos y liquidaciones',
+      'Cotizaciones, cobranza e inventario',
+      'Resumen por sede y reportes',
+      'Permisos para cada persona del equipo',
     ],
-    to: 'https://dentalaicloud.netlify.app/login',
+    to: 'https://dentalcloudia.netlify.app/login',
     accent: 'from-slate-900 to-slate-700',
     chip: 'bg-slate-900 text-white',
   },
   {
     id: 'operacional',
     icon: Stethoscope,
-    tag: 'DentalGOP',
-    title: 'Gestión operacional',
+    tag: 'Área clínica',
+    title: 'Gestión clínica',
     description:
       'La vista de la clínica hacia sus pacientes: agenda por odontólogo, fichas clínicas y tratamientos.',
     features: [
       'Agenda y horas por profesional',
-      'Fichas de pacientes y evoluciones',
+      'Fichas, evoluciones y odontograma',
       'Presupuestos y planes de tratamiento',
       'Cartola de pagos, abonos y saldos',
     ],
@@ -45,11 +45,11 @@ export default function PlatformsOverview() {
       <div className="mx-auto max-w-7xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">
-            Dos plataformas, una sola clínica
+            Un solo sistema para toda tu clínica
           </h2>
           <p className="mt-4 text-lg text-slate-600">
-            Separamos lo administrativo de lo operacional para que cada equipo trabaje en su
-            propio espacio, con la misma información sincronizada.
+            ForDentCloud reúne la administración y la atención clínica. Cada persona del equipo
+            entra con su rol y ve solo lo que le corresponde.
           </p>
         </Reveal>
 
@@ -57,12 +57,9 @@ export default function PlatformsOverview() {
           <div className="pointer-events-none absolute inset-x-0 top-1/2 hidden -translate-y-1/2 items-center justify-center lg:flex">
             <div className="h-px w-[calc(50%-4.5rem)] bg-gradient-to-r from-transparent to-slate-200" />
             <motion.div
-              initial={{ rotate: 0 }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
               className="mx-3 grid h-11 w-11 shrink-0 place-items-center rounded-full border border-slate-200 bg-white shadow-md shadow-slate-200/70"
             >
-              <RefreshCw className="h-4 w-4 text-slate-400" />
+              <ShieldCheck className="h-4 w-4 text-slate-400" />
             </motion.div>
             <div className="h-px w-[calc(50%-4.5rem)] bg-gradient-to-l from-transparent to-slate-200" />
           </div>
@@ -103,7 +100,7 @@ export default function PlatformsOverview() {
                   rel="noopener noreferrer"
                   className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-slate-900 hover:gap-3"
                 >
-                  Ver plataforma
+                  Entrar a ForDentCloud
                   <ArrowRight className="h-4 w-4 transition" />
                 </a>
               </motion.div>
