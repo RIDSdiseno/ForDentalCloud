@@ -1,2 +1,10 @@
 # Demo interactiva (public/demo): sus rutas internas cargan su propio index.
 /demo/*  /demo/index.html  200
+
+# El sistema vive en dentalcloudia.netlify.app (16-12-2026): quien escribe a mano
+# fordentcloud.com/login (o abre un enlace viejo de recuperar o restablecer la
+# clave) llega al sistema en vez de a una página en blanco. Netlify conserva lo
+# que va después de "?" (el token de restablecer).
+/login              https://dentalcloudia.netlify.app/login              301
+/recuperar-clave    https://dentalcloudia.netlify.app/recuperar-clave    301
+/restablecer-clave  https://dentalcloudia.netlify.app/restablecer-clave  301
